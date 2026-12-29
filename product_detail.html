@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} | ShopSphere</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            Shop<span>Sphere.</span>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="/products" class="login-btn">Continue Shopping</a>
+        </div>
+
+    </header>
+
+
+    <section class="detail-section">
+
+        <div class="breadcrumb">
+
+            <a href="/">Home</a>
+            <i class="fa-solid fa-angle-right"></i>
+            <a href="/products">Products</a>
+            <i class="fa-solid fa-angle-right"></i>
+            <span>{{ product.name }}</span>
+
+        </div>
+
+
+        <div class="detail-container">
+
+            <div class="detail-image">
+
+                <span class="detail-badge">
+                    {{ product.category }}
+                </span>
+
+                <i class="fa-solid {{ product.icon }}"></i>
+
+            </div>
+
+
+            <div class="detail-content">
+
+                <p class="subtitle">SHOPSPHERE COLLECTION</p>
+
+                <h1>{{ product.name }}</h1>
+
+                <div class="detail-rating">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    {{ product.rating }} / 5
+
+                </div>
+
+
+                <h2 class="detail-price">
+                    ₹{{ "{:,.0f}".format(product.price) }}
+                </h2>
+
+
+                <p class="detail-description">
+                    {{ product.description }}
+                </p>
+
+
+                <div class="stock-status">
+
+                    {% if product.stock > 0 %}
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    In Stock – {{ product.stock }} available
+
+                    {% else %}
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                    Out of Stock
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="detail-actions">
+
+                    <button class="primary-btn" disabled
+                        title="Shopping cart will be implemented in Phase 5">
+
+                        Add to Cart
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </button>
+
+                    <a href="/products" class="secondary-btn">
+                        Back to Products
+                    </a>
+
+                </div>
+
+
+                <div class="detail-features">
+
+                    <p>
+                        <i class="fa-solid fa-truck-fast"></i>
+                        Delivery information
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Secure shopping experience
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 ShopSphere. All Rights Reserved.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
